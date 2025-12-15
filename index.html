@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرجع الشامل في العلوم | الكهرباء في حياتنا</title>
+    <!-- خط تجوال و كايرو لدمج العصرية مع الرسمية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a2a6c;   /* كحلي عميق */
+            --secondary: #b21f1f; /* أحمر قاني */
+            --accent: #fdbb2d;    /* ذهبي */
+            --bg-body: #f4f7f6;
+            --surface: #ffffff;
+            --text-main: #2c3e50;
+            --text-light: #7f8c8d;
+            --gradient-header: linear-gradient(to right, #1a2a6c, #b21f1f);
+            --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+            --radius: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            background: var(--gradient-header);
+            color: white;
+            padding: 4rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        header h1 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .header-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- Navigation & Layout --- */
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            max-width: 1300px;
+            margin: -80px auto 40px;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        aside {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .nav-menu {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+        }
+
+        .nav-menu h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .nav-menu ul { list-style: none; }
+        
+        .nav-menu li { margin-bottom: 10px; }
+        
+        .nav-menu a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background: #f0f4ff;
+            color: var(--primary);
+            padding-right: 20px;
+        }
+
+        /* --- Content Cards --- */
+        .content { z-index: 2; }
+
+        .section-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-card);
+            border-top: 6px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-icon {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 10rem;
+            opacity: 0.03;
+            transform: rotate(-15deg);
+        }
+
+        h2 {
+            font-family: 'Cairo', sans-serif;
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2 i { color: var(--accent); }
+
+        h3 {
+            color: var(--secondary);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+            background: linear-gradient(to left, transparent, rgba(178, 31, 31, 0.05));
+            padding: 5px 10px;
+            border-right: 4px solid var(--secondary);
+            border-radius: 4px;
+        }
+
+        p { margin-bottom: 15px; color: #444; }
+
+        .highlight-box {
+            background: #fff8e1;
+            border: 2px dashed var(--accent);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .scientist-box {
+            background: #f0f4ff;
+            border-left: 5px solid var(--primary);
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+        
+        .scientist-img {
+            width: 60px;
+            height: 60px;
+            background: #ccc;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        /* --- Formulas & Tables --- */
+        .formula {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            direction: ltr;
+            box-shadow: 0 10px 20px rgba(26, 42, 108, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        td {
+            background: white;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) td { background: #f9f9f9; }
+
+        /* --- Calculator --- */
+        .calc-box {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            padding: 25px;
+            border-radius: 20px;
+            color: white;
+            margin-top: 30px;
+        }
+        .calc-inputs {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .calc-inputs input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+        .calc-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .calc-btn:hover { background: #fff; }
+        #calc-result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* --- Note Badge --- */
+        .review-note {
+            background: var(--white);
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; margin-top: -40px;}
+            aside { display: none; } /* إخفاء القائمة الجانبية في الجوال */
+            header h1 { font-size: 2.5rem; }
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://ninth-grade-new.netlify.app/" class="back-btn">
+        <i class="fas fa-arrow-right"></i> العودة لموقع الصف التاسع
+    </a>
+
+    <header>
+        <h1>وحدة الكهرباء في حياتنا</h1>
+        <div class="header-badges">
+            <span class="badge"><i class="fas fa-book-open"></i> كتاب العلوم - الصف التاسع</span>
+            <span class="badge"><i class="fas fa-calendar-day"></i> اليوم الأول: مراجعة شاملة</span>
+            <span class="badge"><i class="fas fa-layer-group"></i> الصفحات: 55 - 76</span>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- Sidebar Navigation -->
+        <aside>
+            <div class="review-note">
+                <i class="fas fa-exclamation-circle"></i> تنبيه:
+                <br>هذا التلخيص يغطي الصفحات من 55 إلى 63 + تفاصيل من 76
+            </div>
+            <nav class="nav-menu">
+                <h3><i class="fas fa-list-ul"></i> فهرس الموضوعات</h3>
+                <ul>
+                    <li><a href="#sec-current">1. التيار الكهربائي</a></li>
+                    <li><a href="#sec-measurement">2. القياس (الأميتر والفولتميتر)</a></li>
+                    <li><a href="#sec-resistance">3. المقاومة وقانون أوم</a></li>
+                    <li><a href="#sec-resistivity">4. العوامل المؤثرة (المقاومية)</a></li>
+                    <li><a href="#sec-connection">5. التوالي والتوازي (مهم)</a></li>
+                    <li><a href="#sec-safety">6. السلامة والصعقة</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="content">
+
+            <!-- Section 1: Current -->
+            <section id="sec-current" class="section-card">
+                <i class="fas fa-bolt section-icon"></i>
+                <h2>1. التيار الكهربائي (Electric Current)</h2>
+                
+                <p>في الوضع الطبيعي، تكون الشحنات (الإلكترونات) داخل السلك في حركة عشوائية مستمرة. عند وصل السلك ببطارية، تتحرك الشحنات باتجاه محدد مشكلة تياراً كهربائياً.</p>
+
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div class="highlight-box" style="flex:1">
+                        <strong><i class="fas fa-arrow-right"></i> التيار الإلكتروني (الفعلي):</strong>
+                        <br>حركة الإلكترونات من القطب <strong>السالب</strong> إلى الموجب (خارج البطارية).
+                    </div>
+                    <div class="highlight-box" style="flex:1; border-color: var(--secondary);">
+                        <strong><i class="fas fa-arrow-left"></i> التيار الاصطلاحي (المعتمد):</strong>
+                        <br>حركة الشحنات الموجبة من القطب <strong>الموجب</strong> إلى السالب. (وهو المستخدم في الحل).
+                    </div>
+                </div>
+
+                <h3>شدة التيار الكهربائي (I)</h3>
+                <p>كمية الشحنة الكهربائية التي تعبر مقطع الموصل في الثانية الواحدة.</p>
+                <div class="formula">ت = Δش / Δز</div>
+                <p style="text-align: center; font-size: 0.9rem;">(حيث: ت = التيار، ش = الشحنة بالكولوم، ز = الزمن بالثانية)</p>
+
+                <div class="scientist-box">
+                    <i class="fas fa-user-graduate fa-2x"></i>
+                    <div>
+                        <strong>أندريه أمبير (Ampere):</strong> فيزيائي فرنسي سُميت وحدة قياس التيار باسمه.<br>
+                        <strong>تشارلز كولوم (Coulomb):</strong> عالم فرنسي، 1 كولوم = 6.25 × 10¹⁸ إلكترون.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Measurement -->
+            <section id="sec-measurement" class="section-card">
+                <i class="fas fa-tachometer-alt section-icon"></i>
+                <h2>2. أجهزة القياس وفرق الجهد</h2>
+
+                <table class="comparison">
+                    <thead>
+                        <tr>
+                            <th>وجه المقارنة</th>
+                            <th>شدة التيار (ت)</th>
+                            <th>فرق الجهد (جـ)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>التعريف</strong></td>
+                            <td>معدل مرور الشحنات</td>
+                            <td>الطاقة التي تدفع الشحنات للحركة</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الجهاز</strong></td>
+                            <td>الأميتر (Ammeter)</td>
+                            <td>الفولتميتر (Voltmeter)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>طريقة التوصيل</strong></td>
+                            <td>على <strong>التوالي</strong></td>
+                            <td>على <strong>التوازي</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>وحدة القياس</strong></td>
+                            <td>أمبير (Ampere)</td>
+                            <td>فولت (Volt) - نسبة للعالم فولتا</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="highlight-box"><strong>ملاحظة:</strong> لقياس التيارات الضعيفة جداً نستخدم جهاز <strong>الجلفانوميتر (Galvanometer)</strong>.</p>
+            </section>
+
+            <!-- Section 3: Resistance & Ohm's Law -->
+            <section id="sec-resistance" class="section-card">
+                <i class="fas fa-hand-paper section-icon"></i>
+                <h2>3. المقاومة الكهربائية وقانون أوم</h2>
+                
+                <h3>المفهوم والأنواع</h3>
+                <p>هي ممانعة الموصل لمرور التيار ناتجة عن تصادم الشحنات مع ذرات الموصل. (الوحدة: أوم Ω).</p>
+                <ul>
+                    <li><strong>مقاومة ثابتة:</strong> (مثل الكربونية ذات الألوان).</li>
+                    <li><strong>مقاومة متغيرة (ريوستات):</strong> تستخدم للتحكم في شدة التيار (مثل التحكم في صوت المذياع).</li>
+                </ul>
+
+                <h3>قانون أوم (Ohm's Law) <span style="font-size:0.7em; color:red;">(هام جداً)</span></h3>
+                <p>ينص على أن التيار المار في موصل يتناسب <strong>طردياً</strong> مع فرق الجهد بين طرفيه (عند ثبوت الحرارة).</p>
+                
+                <div class="formula">R = V / I <br> المقاومة = الجهد ÷ التيار</div>
+
+                <!-- Interactive Calculator -->
+                <div class="calc-box">
+                    <h4><i class="fas fa-calculator"></i> حاسبة قانون أوم السريعة</h4>
+                    <div class="calc-inputs">
+                        <input type="number" id="voltage" placeholder="الجهد (فولت)">
+                        <input type="number" id="current" placeholder="التيار (أمبير)">
+                    </div>
+                    <button class="calc-btn" onclick="calculateOhm()">احسب المقاومة</button>
+                    <div id="calc-result">النتيجة ستظهر هنا...</div>
+                </div>
+            </section>
+
+            <!-- Section 4: Resistivity Factors -->
+            <section id="sec-resistivity" class="section-card">
+                <i class="fas fa-microscope section-icon"></i>
+                <h2>4. العوامل المؤثرة في مقاومة الموصل</h2>
+                <p>تعتمد مقاومة أي سلك على قانونه الخاص:</p>
+                <div class="formula" style="font-size: 1.2rem;">م = ρ × (ل / س)</div>
+                
+                <ul>
+                    <li><strong>1. طول الموصل (ل):</strong> علاقة <strong>طردية</strong> (كلما زاد الطول زادت المقاومة).</li>
+                    <li><strong>2. مساحة المقطع (س):</strong> علاقة <strong>عكسية</strong> (كلما زاد السمك قلت المقاومة).</li>
+                    <li><strong>3. نوع المادة (المقاومية ρ):</strong> لكل مادة "مقاومية" خاصة بها.
+                        <ul style="margin-right: 20px; color: #666; font-size: 0.9rem;">
+                            <li>النحاس: مقاومته قليلة (موصل جيد).</li>
+                            <li>الزجاج: مقاومته عالية جداً (عازل).</li>
+                        </ul>
+                    </li>
+                    <li><strong>4. درجة الحرارة:</strong> للموصلات الفلزية، تزداد المقاومة بزيادة الحرارة (عكس الكربون وأشباه الموصلات).</li>
+                </ul>
+            </section>
+
+            <!-- Section 5: Series vs Parallel -->
+            <section id="sec-connection" class="section-card">
+                <i class="fas fa-plug section-icon"></i>
+                <h2>5. توصيل المقاومات (مقارنة شاملة)</h2>
+                
+                <table>
+                    <tr style="background: var(--primary); color: white;">
+                        <th>وجه المقارنة</th>
+                        <th>التوالي (Series)</th>
+                        <th>التوازي (Parallel)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>التيار (ت)</strong></td>
+                        <td>ثابت لا يتجزأ (ت كلي = ت1 = ت2)</td>
+                        <td>يتجزأ (ت كلي = ت1 + ت2)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الجهد (جـ)</strong></td>
+                        <td>يتجزأ (جـ كلي = جـ1 + جـ2)</td>
+                        <td>ثابت (جـ كلي = جـ1 = جـ2)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>المقاومة المكافئة</strong></td>
+                        <td>تزداد (م = م1 + م2)</td>
+                        <td>تقل (1/م = 1/م1 + 1/م2)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>تلف مصباح</strong></td>
+                        <td>تنطفئ باقي المصابيح (تفتح الدارة)</td>
+                        <td>لا تتأثر باقي المصابيح</td>
+                    </tr>
+                </table>
+                <div class="highlight-box" style="text-align: center;">
+                     تستخدم المنازل توصيل <strong>التوازي</strong> لضمان عمل الأجهزة باستقلالية.
+                </div>
+            </section>
+
+            <!-- Section 6: Safety -->
+            <section id="sec-safety" class="section-card">
+                <i class="fas fa-heartbeat section-icon"></i>
+                <h2>6. السلامة والصعقة الكهربائية</h2>
+                <p>تحدث الصعقة عندما يصبح جسم الإنسان جزءاً من الدارة الكهربائية.</p>
+                <div class="highlight-box" style="border-color: #e74c3c; background: #ffebee;">
+                    <strong>⚠️ أرقام خطيرة:</strong>
+                    <ul>
+                        <li>تيار <strong>0.001 أمبير</strong>: قد لا تشعر به.</li>
+                        <li>تيار <strong>0.1 أمبير</strong> (100 مللي أمبير): قد يكون <strong>مميتاً</strong> ويسبب توقف القلب.</li>
+                    </ul>
+                </div>
+                <p>تعتمد خطورة الصعقة على: شدة التيار، فرق الجهد، زمن المرور، والمسار داخل الجسم.</p>
+            </section>
+
+        </div>
+    </div>
+
+    <footer style="background: var(--primary); color: white; text-align: center; padding: 40px;">
+        <p>تم التصميم والإعداد لموقع الصف التاسع</p>
+        <a href="https://ninth-grade-new.netlify.app/" style="color: var(--accent); text-decoration: none; font-weight: bold; font-size: 1.2rem;">ninth-grade-new.netlify.app</a>
+        <br><br>
+        <button onclick="window.print()" style="padding: 10px 30px; border-radius: 30px; border:none; background: var(--accent); cursor: pointer; font-weight: bold;">
+            <i class="fas fa-print"></i> طباعة الملخص PDF
+        </button>
+    </footer>
+
+    <script>
+        // آلة حاسبة بسيطة لقانون أوم
+        function calculateOhm() {
+            const v = parseFloat(document.getElementById('voltage').value);
+            const i = parseFloat(document.getElementById('current').value);
+            const resultBox = document.getElementById('calc-result');
+
+            if (v && i) {
+                const r = v / i;
+                resultBox.innerHTML = `المقاومة = ${r.toFixed(2)} أوم (Ω)`;
+                resultBox.style.background = "#2ecc71";
+                resultBox.style.color = "white";
+            } else {
+                resultBox.innerHTML = "الرجاء إدخال الجهد والتيار بشكل صحيح";
+                resultBox.style.background = "#e74c3c";
+            }
+        }
+    </script>
+
+</body>
+                          </html>
